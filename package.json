@@ -1,0 +1,1 @@
+{"name":"tfi-table","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node phase1.test.js && node phase2.test.js && node phase3.test.js"},"engines":{"node":">=22"}}
