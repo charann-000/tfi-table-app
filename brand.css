@@ -275,3 +275,4 @@ main,.in-game main{padding:12px 17px 40px}
 #roleFilter{max-width:330px}
 #pager{justify-content:center}
 #catalogStatus{scroll-margin-top:40px}
+.tfi-card-art[src*="interview-sekharchandra.jpg"]{object-position:94% 32%}

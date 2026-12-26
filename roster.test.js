@@ -1,4 +1,4 @@
-﻿const assert=require('node:assert/strict'), fs=require('node:fs');
+const assert=require('node:assert/strict'), fs=require('node:fs');
 const data=require('./tfi-characters.json'),people=data.characters;
 const {BASE,server}=require('./server');
 assert.equal(data.character_count,people.length);
@@ -6,7 +6,12 @@ assert.equal(new Set(BASE.map(n=>n.toLowerCase())).size,BASE.length);
 assert.equal(new Set(people.map(p=>p.id)).size,BASE.length);
 assert.equal(people.filter(p=>p.source_card).length,73);
 assert.ok(people.slice(0,73).every(p=>p.source_card));
-assert.equal(new Set(people.flatMap(p=>p.years)).size,27);
+assert.equal(new Set(people.flatMap(p=>p.years)).size,26);
+assert.equal(BASE.length,123);
+assert.ok(people.every(p=>p.years.every(y=>y>2000 && y<=2026)));
+for(const role of ['actor','actress','comedian','director','music director']){
+ assert.equal(people.filter(p=>!p.source_card && p.category===role).length,10);
+}
 for(const p of people){
  assert.ok(p.image_url.startsWith('https://')||p.image_url.startsWith('data:image/svg+xml,'));
  assert.ok(p.films.length,p.name);

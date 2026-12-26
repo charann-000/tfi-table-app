@@ -8,15 +8,15 @@ Rooms are held in memory and disappear on restart.
 
 The master roster is tfi-characters.json. It includes the 73 public card names
 from https://playtfibanisa.com/#cards and an expansion based on Wikipedia's
-annual Telugu film lists for 2000 through 2026. Individual source URLs are in
-the JSON and films.json. The 3,041 film entries include both leads and supporting
+annual Telugu film lists for 2001 through 2026. Individual source URLs are in
+the JSON and films.json. The 50 additions rank by credited films and include lead and supporting
 cast. Music and comedian credits are incomplete. Some spelling variants or
 people with the same name can remain. Treat the data as a working index.
 
 Choose the full pool, the original 73 names or portraits only when hosting
 or starting a local game. Custom additions are included in any pool.
 The deck shows 48 cards per page. Search includes common aliases.
-Portraits use Wikimedia Commons links with file credits. 148 are cached locally.
+Portraits link to Wikimedia Commons, TMDB, TFDA and Idlebrain. Third-party reuse rights are unverified. 76 are cached locally.
 Monograms stand in for missing photos. Remote images need internet access.
 
 Shared movie credits are checked in films.json. If a match cannot be confirmed,
