@@ -1,4 +1,4 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const verify = require('./verify');
@@ -8,11 +8,11 @@ const inline = home.split('<!-- FILM_INDEX -->')[1].split('<script>')[1].split('
 const local = vm.runInNewContext(inline + '\nverifyMovie');
 assert.equal(JSON.stringify(local.records),JSON.stringify(verify.records));
 for (const check of [verify,local]) {
-  assert.equal(check('R.R.R.', 'Jr NTR', 'Ram Charan').film,'RRR');
-  assert.ok(check('Bahubali 2', 'Prabhas','S S Rajamouli'));
-  assert.ok(check('pushpa', 'Rashmika Mandanna','Allu Arjun'));
+  assert.equal(check('R.R.R.', 'Jr. NTR', 'Ram Charan').film,'RRR');
+  assert.ok(check('Bahubali 2', 'Prabhas','SS Rajamouli'));
+  assert.ok(check('pushpa', 'Rashmika','Allu Arjun'));
   assert.equal(check('RRR','Prabhas','Ram Charan'),null);
-  assert.equal(check('Unknown movie','Jr NTR','Ram Charan'),null);
+  assert.equal(check('Unknown movie','Jr. NTR','Ram Charan'),null);
   assert.equal(check('RRR','Custom name','Ram Charan'),null);
 }
 for (const [title,url,names] of verify.records) {
@@ -30,7 +30,7 @@ async function run(){
   await post('join',{code,name:'Guest'});
   await post('action',{code,action:'start'},token);
   const room=rooms.get(code);
-  room.face='Jr NTR';
+  room.face='Jr. NTR';
   room.players[0].hand=['Ram Charan'];
   const result=await post('action',{code,action:'play',film:'RRR',index:0},token);
   assert.ok(result.verified);

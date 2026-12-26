@@ -6,9 +6,12 @@ const home = fs.readFileSync(
   path.join(__dirname, "TFI-Banisa-free.html"),
   "utf8",
 );
-const match = home.match(/const base = '([^']+)'[.]split[(]'[|]'[)];/);
-if (!match) throw new Error("Starter roster not found");
-const BASE = match[1].split("|");
+const roster = require('./tfi-characters.json').characters;
+const BASE = roster.map(person => person.name);
+const pools = {
+  core: roster.filter(p=>p.source_card).map(p=>p.name),
+  photos: roster.filter(p=>p.image_type==='portrait').map(p=>p.name)
+};
 const verifyMovie = require('./verify');
 const rooms = new Map();
 const token = () => crypto.randomBytes(24).toString("hex");
@@ -131,7 +134,7 @@ async function handler(req, res) {
             .filter((x) => x && x.length <= 60 && !/[\x00-\x1f]/.test(x))
         : [];
       const unique = new Map();
-      [...BASE, ...extras].forEach((n) => unique.set(n.toLowerCase(), n));
+      [...(Object.hasOwn(pools,b.pool) ? pools[b.pool] : BASE), ...extras].forEach((n) => unique.set(n.toLowerCase(), n));
       let c;
       do {
         c = code();

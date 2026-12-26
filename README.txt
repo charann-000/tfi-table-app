@@ -1,4 +1,4 @@
-﻿TFI BANISA
+TFI BANISA
 
 Run with Node.js 22 or later. In this folder run npm start, then open
 http://127.0.0.1:3000/ for local play or /online for rooms.
@@ -6,17 +6,20 @@ Run npm test to check local play, room actions, live updates and verification.
 Deploy the whole folder including photos/ and films.json to one Node instance.
 Rooms are held in memory and disappear on restart.
 
-Movie verification
-The index contains 211 films with selected cast and crew credits, including
-directors and composers. Each films.json entry has a title, Wikipedia source,
-credited card names and alternate titles. Coverage is partial. A shared credit
-confirms a match automatically. Otherwise the online table can accept or
-challenge for 15 seconds. Unanswered claims are accepted. In local play the
-players judge unconfirmed matches. Custom names may not have credits.
-After changing films.json or verify.js run node sync-films.js, then npm test.
-Restart the server after editing. The local page embeds the index for offline use.
+The master roster is tfi-characters.json. It includes the 73 public card names
+from https://playtfibanisa.com/#cards and an expansion based on Wikipedia's
+annual Telugu film lists for 2000 through 2026. Individual source URLs are in
+the JSON and films.json. The 3,041 film entries include both leads and supporting
+cast. Music and comedian credits are incomplete. Some spelling variants or
+people with the same name can remain. Treat the data as a working index.
 
-Portraits
-149 of 176 cards have bundled Wikimedia Commons images. See Card image credits
-on either page for authors, source links and licenses. The other 27 use generated
-illustrations. Keep photos/ beside both HTML files.
+Choose the full pool, the original 73 names or portraits only when hosting
+or starting a local game. Custom additions are included in any pool.
+The deck shows 48 cards per page. Search includes common aliases.
+Portraits use Wikimedia Commons links with file credits. 148 are cached locally.
+Monograms stand in for missing photos. Remote images need internet access.
+
+Shared movie credits are checked in films.json. If a match cannot be confirmed,
+the table decides. Unanswered online claims are accepted after 15 seconds.
+After editing roster or film data, run node sync-roster.js and npm test.
+Restart the server to load changes. Keep the full directory together.
