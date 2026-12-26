@@ -9,6 +9,7 @@ const home = fs.readFileSync(
 const match = home.match(/const base = '([^']+)'[.]split[(]'[|]'[)];/);
 if (!match) throw new Error("Starter roster not found");
 const BASE = match[1].split("|");
+const verifyMovie = require('./verify');
 const rooms = new Map();
 const token = () => crypto.randomBytes(24).toString("hex");
 const code = () => crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -87,6 +88,13 @@ async function handler(req, res) {
         "Cache-Control": "no-store",
       });
       return res.end(body);
+    }
+    if (req.method === "GET" && /^\/photos\/[A-Za-z0-9-]+\.(jpg|png|webp)$/.test(u.pathname)) {
+      const file = path.join(__dirname, u.pathname);
+      if (!fs.existsSync(file)) fail("Not found", 404);
+      const ext = path.extname(file).slice(1);
+      res.writeHead(200, {"Content-Type": "image/" + (ext === "jpg" ? "jpeg" : ext), "Cache-Control": "public, max-age=86400"});
+      return fs.createReadStream(file).pipe(res);
     }
     if (req.method === "GET" && u.pathname === "/api/state") {
       const r = roomOf(u.searchParams.get("code"));
@@ -186,6 +194,14 @@ async function handler(req, res) {
         const old = r.face;
         r.discard.push(old);
         r.face = p.hand.splice(b.index, 1)[0];
+        const match = verifyMovie(film, old, r.face);
+        if (match) {
+          r.message = "Verified · " + match.film + " credits both " + old + " and " + r.face + ".";
+          if (!p.hand.length) r.winner = p.name;
+          else r.turn = (i + 1) % r.players.length;
+          notify(r.code);
+          return send(res, 200, {ok:true, verified:true});
+        }
         const pending = (r.pending = {
           player: i,
           old,
