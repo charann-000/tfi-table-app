@@ -75,6 +75,10 @@ function playerOf(r, req) {
 async function handler(req, res) {
   try {
     const u = new URL(req.url, "http://localhost");
+    if (req.method === "GET" && ["/brand.js", "/brand.css"].includes(u.pathname)) {
+      res.writeHead(200, {"Content-Type": u.pathname.endsWith(".js") ? "text/javascript" : "text/css"});
+      return res.end(fs.readFileSync(path.join(__dirname, u.pathname)));
+    }
     if (
       req.method === "GET" &&
       ["/", "/TFI-Banisa-free.html", "/online"].includes(u.pathname)
